@@ -1,18 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Dosimeter Monitoring System</title>
 
 <style>
-
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -75,13 +70,8 @@ button {
     font-size: 13px;
 }
 
-.online {
-    color: #4ade80;
-}
-
-.offline {
-    color: #f87171;
-}
+.online { color: #4ade80; }
+.offline { color: #f87171; }
 
 .cards {
     display: grid;
@@ -153,9 +143,7 @@ button {
     font-size: 14px;
 }
 
-.table-wrap {
-    overflow-x: auto;
-}
+.table-wrap { overflow-x: auto; }
 
 table {
     width: 100%;
@@ -184,210 +172,87 @@ footer {
 }
 
 @media(max-width:600px) {
-
-    .container {
-        padding: 12px;
-    }
-
-    header h2 {
-        font-size: 18px;
-    }
-
-    .value {
-        font-size: 25px;
-    }
-
+    .container { padding: 12px; }
+    header h2 { font-size: 18px; }
+    .value { font-size: 25px; }
 }
-
 </style>
 </head>
 
 <body>
 
 <header>
-
     <h2>DOSIMETER MONITORING SYSTEM</h2>
-
     <p>Real-Time Radiation Monitoring Dashboard</p>
-
 </header>
-
 
 <div class="container">
 
-
     <!-- DEVICE CONNECTION -->
-
     <div class="toolbar">
-
         <div>
-
             <label>Device ID:</label>
-
-            <input
-                id="deviceInput"
-                value="DEVICE001"
-                placeholder="Device ID"
-            >
-
-            <button id="connectBtn">
-                Connect
-            </button>
-
+            <input id="deviceInput" value="DEVICE001" placeholder="Device ID">
+            <button id="connectBtn">Connect</button>
         </div>
-
-        <div id="connectionStatus" class="status offline">
-            Disconnected
-        </div>
-
+        <div id="connectionStatus" class="status offline">Disconnected</div>
     </div>
-
 
     <!-- MAIN CARDS -->
-
     <div class="cards">
-
         <div class="card">
-
             <p>Dose Rate</p>
-
-            <div class="value" id="doseRate">
-                --
-            </div>
-
+            <div class="value" id="doseRate">--</div>
             <div class="unit">µSv/h</div>
-
         </div>
 
-
         <div class="card">
-
             <p>Pulse Count</p>
-
-            <div class="value" id="pulseCount">
-                --
-            </div>
-
+            <div class="value" id="pulseCount">--</div>
             <div class="unit">Pulse / second</div>
-
         </div>
 
-
         <div class="card">
-
             <p>Sequence Number</p>
-
-            <div class="value" id="sequenceNo">
-                --
-            </div>
-
+            <div class="value" id="sequenceNo">--</div>
         </div>
-
 
         <div class="card">
-
             <p>Device State</p>
-
-            <div class="value" id="deviceState">
-                --
-            </div>
-
+            <div class="value" id="deviceState">--</div>
         </div>
-
     </div>
 
-
     <!-- DEVICE INFORMATION -->
-
     <div class="section">
-
         <h3>Device Information</h3>
-
         <div class="info-grid">
-
-            <div class="info">
-                <span>Version</span>
-                <strong id="version">--</strong>
-            </div>
-
-            <div class="info">
-                <span>Device ID</span>
-                <strong id="deviceID">--</strong>
-            </div>
-
-            <div class="info">
-                <span>Boot ID</span>
-                <strong id="bootID">--</strong>
-            </div>
-
-            <div class="info">
-                <span>Sequence No</span>
-                <strong id="sequenceInfo">--</strong>
-            </div>
-
-            <div class="info">
-                <span>Date Time</span>
-                <strong id="dateTime">--</strong>
-            </div>
-
-            <div class="info">
-                <span>Log Time</span>
-                <strong id="logTime">--</strong>
-            </div>
-
-            <div class="info">
-                <span>Pulse Count</span>
-                <strong id="pulseInfo">--</strong>
-            </div>
-
-            <div class="info">
-                <span>Dose Rate</span>
-                <strong id="doseInfo">--</strong>
-            </div>
-
-            <div class="info">
-                <span>Calibration ID</span>
-                <strong id="calibrationID">--</strong>
-            </div>
-
-            <div class="info">
-                <span>State</span>
-                <strong id="stateInfo">--</strong>
-            </div>
-
+            <div class="info"><span>Version</span><strong id="version">--</strong></div>
+            <div class="info"><span>Device ID</span><strong id="deviceID">--</strong></div>
+            <div class="info"><span>Boot ID</span><strong id="bootID">--</strong></div>
+            <div class="info"><span>Sequence No</span><strong id="sequenceInfo">--</strong></div>
+            <div class="info"><span>Date Time</span><strong id="dateTime">--</strong></div>
+            <div class="info"><span>Log Time</span><strong id="logTime">--</strong></div>
+            <div class="info"><span>Pulse Count</span><strong id="pulseInfo">--</strong></div>
+            <div class="info"><span>Dose Rate</span><strong id="doseInfo">--</strong></div>
+            <div class="info"><span>Calibration ID</span><strong id="calibrationID">--</strong></div>
+            <div class="info"><span>State</span><strong id="stateInfo">--</strong></div>
         </div>
 
         <p style="color:#94a3b8;font-size:12px;margin-top:18px">
-
-            Last received:
-
-            <span id="lastReceived">--</span>
-
+            Last received: <span id="lastReceived">--</span>
         </p>
-
         <p style="color:#94a3b8;font-size:12px">
-
-            Total records:
-
-            <span id="totalRecords">0</span>
-
+            Total records: <span id="totalRecords">0</span>
         </p>
-
     </div>
 
-
     <!-- HISTORY TABLE -->
-
     <div class="section">
-
         <h3>Recent Records (Last 20)</h3>
-
         <div class="table-wrap">
-
             <table>
-
                 <thead>
-
                     <tr>
                         <th>Sequence</th>
                         <th>Date Time</th>
@@ -397,498 +262,307 @@ footer {
                         <th>Boot ID</th>
                         <th>State</th>
                     </tr>
-
                 </thead>
-
                 <tbody id="historyTable">
-
-                    <tr>
-                        <td colspan="7">
-                            Waiting for data...
-                        </td>
-                    </tr>
-
+                    <tr><td colspan="7">Waiting for data...</td></tr>
                 </tbody>
-
             </table>
-
         </div>
-
     </div>
-
 
 </div>
 
-
 <footer>
-
-    Dosimeter Monitoring System |
-    Firebase Realtime Database
-
+    Dosimeter Monitoring System | Firebase Realtime Database
 </footer>
 
-
 <!-- FIREBASE -->
-
 <script type="module">
 
-import { initializeApp }
-
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
-
-import {
-
-    getDatabase,
-    ref,
-    onValue
-
-}
-
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 // ======================================
 // 1. FIREBASE CONFIGURATION
 // ======================================
-
 const firebaseConfig = {
-
     apiKey: "AIzaSyA-SsCkr3cQMl52io9pbSFRBGgqvqz6vnQ",
-
     authDomain: "dgrdatabase-27277.firebaseapp.com",
-
-    databaseURL:
-    "https://dgrdatabase-27277-default-rtdb.asia-southeast1.firebasedatabase.app",
-
+    databaseURL: "https://dgrdatabase-27277-default-rtdb.asia-southeast1.firebasedatabase.app",
     projectId: "dgrdatabase-27277",
-
     appId: "1:541946983421:web:d42898af7ebfb04d865f94"
-
 };
 
-
-// ======================================
-// 2. INITIALIZE FIREBASE
-// ======================================
-
 const app = initializeApp(firebaseConfig);
-
 const db = getDatabase(app);
-
-
-// ======================================
-// 3. GLOBAL VARIABLES
-// ======================================
 
 let unsubscribe = null;
 
-
 // ======================================
-// 4. PARSE CSV STRING
+// 2. PARSE CSV STRING (supports quotes)
 // ======================================
-
 function parseCSV(line) {
-
     const result = [];
-
     let value = "";
-
     let quoted = false;
 
     for (let i = 0; i < line.length; i++) {
-
         const ch = line[i];
-
         if (ch === '"') {
-
             if (quoted && line[i + 1] === '"') {
-
                 value += '"';
-
                 i++;
-
             } else {
-
                 quoted = !quoted;
-
             }
-
         } else if (ch === ',' && !quoted) {
-
             result.push(value.trim());
-
             value = "";
-
         } else {
-
             value += ch;
-
         }
-
     }
-
     result.push(value.trim());
-
     return result;
-
 }
 
-
 // ======================================
-// 5. CONVERT FIREBASE TIMESTAMP KEY
+// 3. CONVERT FIREBASE TIMESTAMP KEY
 // ======================================
-
 function getTimestamp(key) {
-
     const match = key.match(
         /^(\d{4}-\d{2}-\d{2})T_(\d{1,2})-(\d{2})-(\d{2})_(\d{3})Z$/
     );
-
     if (!match) return 0;
 
     const iso =
-
-        `${match[1]}T${match[2].padStart(2,"0")}:` +
-
+        `${match[1]}T${match[2].padStart(2, "0")}:` +
         `${match[3]}:${match[4]}.${match[5]}Z`;
 
     return Date.parse(iso) || 0;
-
 }
 
+// ======================================
+// 4. EXTRACT RAW CSV STRING(S) FROM NODE
+//    Handles:
+//      - direct string
+//      - { "0": "csv", "1": "csv", ... }  (as seen in Firebase)
+// ======================================
+function extractRawStrings(nodeValue) {
+    if (typeof nodeValue === "string") {
+        return [nodeValue];
+    }
+
+    if (nodeValue && typeof nodeValue === "object") {
+        // If it is a field-object like {Version, Device_ID, ...}, return empty
+        // and handle separately in parseNodeToRecords.
+        const keys = Object.keys(nodeValue);
+        const isArrayLike = keys.every(k => /^\d+$/.test(k));
+
+        if (isArrayLike) {
+            return keys
+                .sort((a, b) => Number(a) - Number(b))
+                .map(k => nodeValue[k])
+                .filter(v => typeof v === "string");
+        }
+    }
+
+    return [];
+}
+
+// ======================================
+// 5. CONVERT CSV STRING TO DATA OBJECT
+// ======================================
+function csvToData(raw) {
+    const fields = parseCSV(raw);
+
+    // Remove trailing empty fields if any (e.g. trailing comma)
+    while (fields.length > 0 && fields[fields.length - 1] === "") {
+        fields.pop();
+    }
+
+    if (fields.length !== 10) {
+        console.warn(
+            `❌ CSV field count = ${fields.length} (expected 10)`,
+            "RAW:", raw,
+            "FIELDS:", fields
+        );
+        return null;
+    }
+
+    return {
+        Version: fields[0],
+        Device_ID: fields[1],
+        Boot_ID: fields[2],
+        Sequence_No: fields[3],
+        Date_Time: fields[4],
+        Log_time: fields[5],
+        Pulse_count: fields[6],
+        Dose_rate: fields[7],
+        Calibration_ID: fields[8],
+        State: fields[9]
+    };
+}
 
 // ======================================
 // 6. UPDATE HTML ELEMENT
 // ======================================
-
 function setText(id, value) {
-
-    document.getElementById(id).textContent =
-        value ?? "--";
-
+    const el = document.getElementById(id);
+    if (el) el.textContent = value ?? "--";
 }
-
 
 // ======================================
 // 7. UPDATE MAIN DASHBOARD
 // ======================================
-
 function updateDashboard(data) {
-
     setText("version", data.Version);
-
     setText("deviceID", data.Device_ID);
-
     setText("bootID", data.Boot_ID);
-
     setText("sequenceNo", data.Sequence_No);
-
     setText("sequenceInfo", data.Sequence_No);
-
     setText("dateTime", data.Date_Time);
-
     setText("logTime", data.Log_time);
-
     setText("pulseCount", data.Pulse_count);
-
     setText("pulseInfo", data.Pulse_count);
-
     setText("doseRate", data.Dose_rate);
-
     setText("doseInfo", data.Dose_rate);
-
     setText("calibrationID", data.Calibration_ID);
-
     setText("deviceState", data.State);
-
     setText("stateInfo", data.State);
-
-    setText(
-        "lastReceived",
-        new Date().toLocaleString()
-    );
-
+    setText("lastReceived", new Date().toLocaleString());
 }
-
 
 // ======================================
 // 8. UPDATE HISTORY TABLE
 // ======================================
-
 function updateHistory(records) {
-
-    const tbody =
-        document.getElementById("historyTable");
-
+    const tbody = document.getElementById("historyTable");
     tbody.replaceChildren();
 
     records.slice(0, 20).forEach(item => {
-
         const tr = document.createElement("tr");
-
         const values = [
-
             item.data.Sequence_No,
-
             item.data.Date_Time,
-
             item.data.Log_time,
-
             item.data.Pulse_count,
-
             item.data.Dose_rate,
-
             item.data.Boot_ID,
-
             item.data.State
-
         ];
 
         values.forEach(value => {
-
             const td = document.createElement("td");
-
             td.textContent = value ?? "--";
-
             tr.appendChild(td);
-
         });
 
         tbody.appendChild(tr);
-
     });
-
 }
-
 
 // ======================================
 // 9. CONNECTION STATUS
 // ======================================
-
 function setStatus(connected, message) {
-
-    const el =
-        document.getElementById("connectionStatus");
-
+    const el = document.getElementById("connectionStatus");
     el.textContent = message;
-
-    el.className = connected
-
-        ? "status online"
-
-        : "status offline";
-
+    el.className = connected ? "status online" : "status offline";
 }
-
 
 // ======================================
 // 10. CONNECT TO FIREBASE
 // ======================================
-
 function connectDevice() {
-
-    const deviceID =
-
-        document.getElementById("deviceInput")
-        .value.trim();
+    const deviceID = document.getElementById("deviceInput").value.trim();
 
     if (!deviceID) {
-
         alert("Enter Device ID");
-
         return;
-
     }
-
-
-    // Stop previous listener
 
     if (unsubscribe) {
-
         unsubscribe();
-
         unsubscribe = null;
-
     }
-
 
     setStatus(false, "Connecting...");
 
-
-    const dataPath =
-
-        `devices/${deviceID}/string`;
-
-
+    const dataPath = `devices/${deviceID}/string`;
     const dataRef = ref(db, dataPath);
 
-
-    // Listen to all records
-
     unsubscribe = onValue(
-
         dataRef,
-
         (snapshot) => {
-
             if (!snapshot.exists()) {
-
                 setStatus(false, "No data available");
-
                 return;
-
             }
-
 
             const records = [];
 
-
-            // Read all timestamp children
-
             snapshot.forEach(child => {
-
                 const timestampKey = child.key;
+                const rawNode = child.val();
+                const ts = getTimestamp(timestampKey);
 
-                const raw = child.val();
+                // Extract one or more CSV strings from this timestamp node
+                const rawStrings = extractRawStrings(rawNode);
 
-
-                if (typeof raw !== "string") {
-
-                    return;
-
-                }
-
-
-                const fields = parseCSV(raw);
-
-
-                if (fields.length !== 10) {
-
+                if (rawStrings.length === 0) {
                     console.warn(
-                        "Invalid record:",
+                        "⚠️ Node is neither string nor array of strings:",
                         timestampKey,
-                        raw
+                        rawNode
                     );
-
                     return;
-
                 }
 
-
-                const data = {
-
-                    Version: fields[0],
-
-                    Device_ID: fields[1],
-
-                    Boot_ID: fields[2],
-
-                    Sequence_No: fields[3],
-
-                    Date_Time: fields[4],
-
-                    Log_time: fields[5],
-
-                    Pulse_count: fields[6],
-
-                    Dose_rate: fields[7],
-
-                    Calibration_ID: fields[8],
-
-                    State: fields[9]
-
-                };
-
-
-                records.push({
-
-                    key: timestampKey,
-
-                    timestamp: getTimestamp(timestampKey),
-
-                    data: data
-
+                rawStrings.forEach((raw, idx) => {
+                    const data = csvToData(raw);
+                    if (data) {
+                        records.push({
+                            key: `${timestampKey}#${idx}`,
+                            timestamp: ts + idx,
+                            data: data
+                        });
+                    }
                 });
-
             });
 
-
-            // Sort newest first
-
-            records.sort((a, b) => {
-
-                return b.timestamp - a.timestamp;
-
-            });
-
+            records.sort((a, b) => b.timestamp - a.timestamp);
 
             if (records.length === 0) {
-
                 setStatus(false, "No valid records");
-
                 return;
-
             }
 
-
-            // Update latest record
-
             const latest = records[0];
-
-
             updateDashboard(latest.data);
-
-
-            // Update history
-
             updateHistory(records);
-
-
-            // Total records
-
-            setText(
-                "totalRecords",
-                records.length
-            );
-
+            setText("totalRecords", records.length);
 
             setStatus(true, "Connected - Live");
 
-
             console.log("Total records:", records.length);
-
             console.log("Latest record:", latest);
-
         },
-
-
         (error) => {
-
             console.error("Firebase Error:", error);
-
             setStatus(false, "Firebase Error: " + error.message);
-
         }
-
     );
-
 }
-
 
 // ======================================
 // 11. CONNECT BUTTON
 // ======================================
-
 document.getElementById("connectBtn")
-
     .addEventListener("click", connectDevice);
 
-
 // Initial connection
-
 connectDevice();
-
 
 </script>
 
