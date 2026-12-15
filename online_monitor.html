@@ -570,7 +570,7 @@ function connectDevice() {
     setStatus(false, "Connecting...");
 
     const dataPath =
-        `Dosimeter/${deviceID}/latest`;
+        `devices/${deviceID}/string`;
 
     const dataRef = ref(db, dataPath);
 
