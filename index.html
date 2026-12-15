@@ -1,8 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dosimeter Monitoring System</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: #e5e7eb;
+}
+
+header {
+    background: #17243a;
+    padding: 22px;
+    text-align: center;
+    border-bottom: 1px solid #334155;
+}
+
+header h2 {
+    margin: 0;
+    color: #38bdf8;
+    font-size: 23px;
+}
+
+header p {
+    color: #94a3b8;
+    margin-bottom: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+input, button {
+    padding: 11px;
+    border-radius: 7px;
+    border: 1px solid #475569;
+    background: #1e293b;
+    color: white;
+}
+
+button {
+    background: #0284c7;
+    border: none;
+    cursor: pointer;
+}
+
+.status {
+    padding: 9px 14px;
+    border-radius: 20px;
+    background: #334155;
+    font-size: 13px;
+}
+
+.online { color: #4ade80; }
+.offline { color: #f87171; }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+}
+
+.card p {
+    color: #94a3b8;
+    margin: 0;
+    font-size: 14px;
+}
+
+.value {
+    font-size: 29px;
+    font-weight: bold;
+    margin-top: 12px;
+    color: #38bdf8;
+    overflow-wrap: anywhere;
+}
+
+.unit {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.section {
+    margin-top: 25px;
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+}
+
+.section h3 {
+    color: #38bdf8;
+    margin-top: 0;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.info {
+    padding: 12px;
+    background: #17243a;
+    border-radius: 7px;
+    overflow-wrap: anywhere;
+}
+
+.info span {
+    display: block;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.info strong {
+    color: white;
+    font-size: 14px;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1000px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+th {
+    color: #38bdf8;
+    background: #17243a;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    padding: 25px;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    .container { padding: 12px; }
+    header h2 { font-size: 18px; }
+    .value { font-size: 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>DOSIMETER MONITORING SYSTEM</h2>
+    <p>Real-Time Radiation Monitoring Dashboard</p>
+</header>
+
+<div class="container">
+
+    <!-- DEVICE CONNECTION -->
+    <div class="toolbar">
+        <div>
+            <label>Device ID:</label>
+            <input id="deviceInput" value="DEVICE001" placeholder="Device ID">
+            <button id="connectBtn">Connect</button>
+        </div>
+        <div id="connectionStatus" class="status offline">Disconnected</div>
+    </div>
+
+    <!-- MAIN CARDS -->
+    <div class="cards">
+        <div class="card">
+            <p>Dose Rate</p>
+            <div class="value" id="doseRate">--</div>
+            <div class="unit">µSv/h</div>
+        </div>
+
+        <div class="card">
+            <p>Pulse Count</p>
+            <div class="value" id="pulseCount">--</div>
+            <div class="unit">Pulse / second</div>
+        </div>
+
+        <div class="card">
+            <p>Sequence Number</p>
+            <div class="value" id="sequenceNo">--</div>
+        </div>
+
+        <div class="card">
+            <p>Device State</p>
+            <div class="value" id="deviceState">--</div>
+        </div>
+    </div>
+
+    <!-- DEVICE INFORMATION -->
+    <div class="section">
+        <h3>Device Information</h3>
+        <div class="info-grid">
+            <div class="info"><span>Version</span><strong id="version">--</strong></div>
+            <div class="info"><span>Device ID</span><strong id="deviceID">--</strong></div>
+            <div class="info"><span>Boot ID</span><strong id="bootID">--</strong></div>
+            <div class="info"><span>Sequence No</span><strong id="sequenceInfo">--</strong></div>
+            <div class="info"><span>Date Time</span><strong id="dateTime">--</strong></div>
+            <div class="info"><span>Log Time</span><strong id="logTime">--</strong></div>
+            <div class="info"><span>Pulse Count</span><strong id="pulseInfo">--</strong></div>
+            <div class="info"><span>Dose Rate</span><strong id="doseInfo">--</strong></div>
+            <div class="info"><span>Calibration ID</span><strong id="calibrationID">--</strong></div>
+            <div class="info"><span>State</span><strong id="stateInfo">--</strong></div>
+        </div>
+
+        <p style="color:#94a3b8;font-size:12px;margin-top:18px">
+            Last received: <span id="lastReceived">--</span>
+        </p>
+        <p style="color:#94a3b8;font-size:12px">
+            Total records: <span id="totalRecords">0</span>
+        </p>
+    </div>
+
+    <!-- HISTORY TABLE -->
+    <div class="section">
+        <h3>Recent Records (Last 20)</h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sequence</th>
+                        <th>Date Time</th>
+                        <th>Log Time</th>
+                        <th>Pulse Count</th>
+                        <th>Dose Rate</th>
+                        <th>Boot ID</th>
+                        <th>State</th>
+                    </tr>
+                </thead>
+                <tbody id="historyTable">
+                    <tr><td colspan="7">Waiting for data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    Dosimeter Monitoring System | Firebase Realtime Database
+</footer>
+
+<!-- FIREBASE -->
 <script type="module">
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
+// ======================================
+// FIREBASE CONFIGURATION
+// ======================================
 const firebaseConfig = {
     apiKey: "AIzaSyA-SsCkr3cQMl52io9pbSFRBGgqvqz6vnQ",
     authDomain: "dgrdatabase-27277.firebaseapp.com",
@@ -47,7 +329,8 @@ function parseCSV(line) {
 }
 
 // ======================================
-// TIMESTAMP FROM KEY (FIXED)
+// TIMESTAMP FROM KEY (supports 1-2 digit hour/min/sec)
+// Example: 2026-10-25T_0-26-1_000Z
 // ======================================
 function getTimestamp(key) {
     const match = key.match(
@@ -69,6 +352,7 @@ function getTimestamp(key) {
 
 // ======================================
 // FALLBACK: PARSE Date_Time FIELD
+// Example: "2026-10-25T 0:26:10.000Z"
 // ======================================
 function parseDateTimeString(str) {
     if (!str) return 0;
@@ -84,7 +368,8 @@ function parseDateTimeString(str) {
 }
 
 // ======================================
-// EXTRACT CSV FROM NODE
+// EXTRACT CSV STRINGS FROM NODE
+// Handles direct string or {"0": "csv", ...}
 // ======================================
 function extractRawStrings(nodeValue) {
     if (typeof nodeValue === "string") {
@@ -107,7 +392,7 @@ function extractRawStrings(nodeValue) {
 }
 
 // ======================================
-// CSV TO OBJECT
+// CSV STRING TO DATA OBJECT
 // ======================================
 function csvToData(raw) {
     const fields = parseCSV(raw);
@@ -140,7 +425,7 @@ function csvToData(raw) {
 }
 
 // ======================================
-// UI HELPERS
+// SAFE DOM HELPERS
 // ======================================
 function setText(id, value) {
     const el = document.getElementById(id);
@@ -167,6 +452,8 @@ function updateDashboard(data) {
 
 function updateHistory(records) {
     const tbody = document.getElementById("historyTable");
+    if (!tbody) return;
+
     tbody.replaceChildren();
 
     records.slice(0, 20).forEach(item => {
@@ -194,15 +481,18 @@ function updateHistory(records) {
 
 function setStatus(connected, message) {
     const el = document.getElementById("connectionStatus");
+    if (!el) return;
+
     el.textContent = message;
     el.className = connected ? "status online" : "status offline";
 }
 
 // ======================================
-// CONNECT
+// CONNECT TO FIREBASE
 // ======================================
 function connectDevice() {
-    const deviceID = document.getElementById("deviceInput").value.trim();
+    const input = document.getElementById("deviceInput");
+    const deviceID = input ? input.value.trim() : "";
 
     if (!deviceID) {
         alert("Enter Device ID");
@@ -236,7 +526,7 @@ function connectDevice() {
 
                 if (rawStrings.length === 0) {
                     console.warn(
-                        "Node is neither string nor array:",
+                        "Node is neither string nor array of strings:",
                         timestampKey,
                         rawNode
                     );
@@ -260,7 +550,7 @@ function connectDevice() {
                 });
             });
 
-            // مرتب‌سازی نزولی بر اساس زمان واقعی
+            // Sort newest first (descending real timestamp)
             records.sort((a, b) => {
                 if (b.timestamp !== a.timestamp) {
                     return b.timestamp - a.timestamp;
@@ -294,9 +584,28 @@ function connectDevice() {
     );
 }
 
-document.getElementById("connectBtn")
-    .addEventListener("click", connectDevice);
+// ======================================
+// INIT (safe against missing element)
+// ======================================
+function init() {
+    const connectBtn = document.getElementById("connectBtn");
 
-connectDevice();
+    if (connectBtn) {
+        connectBtn.addEventListener("click", connectDevice);
+    } else {
+        console.warn("connectBtn not found in DOM");
+    }
+
+    connectDevice();
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+} else {
+    init();
+}
 
 </script>
+
+</body>
+</html>
