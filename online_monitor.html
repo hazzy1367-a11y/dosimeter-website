@@ -731,6 +731,17 @@ function connectDevice() {
         dataRef,
 
         (snapshot) => {
+                // DEBUG: بررسی اطلاعات دریافتی از Firebase
+    console.log("Snapshot exists:", snapshot.exists());
+    console.log("Firebase data:", snapshot.val());
+
+    snapshot.forEach((child) => {
+        console.log(
+            "Key:", child.key,
+            "Type:", typeof child.val(),
+            "Value:", child.val()
+        );
+    });
 
             if (!snapshot.exists()) {
 
