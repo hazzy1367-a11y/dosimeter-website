@@ -725,167 +725,99 @@ function connectDevice() {
 
 
     // Listen to all records
+unsubscribe = onValue(
+    dataRef,
 
-    unsubscribe = onValue(
+    (snapshot) => {
 
-        dataRef,
+        console.clear();
 
-        (snapshot) => {
-                // DEBUG: بررسی اطلاعات دریافتی از Firebase
-    console.log("Snapshot exists:", snapshot.exists());
-    console.log("Firebase data:", snapshot.val());
+        console.log("Snapshot exists:", snapshot.exists());
+        console.log("Firebase data:", snapshot.val());
 
-    snapshot.forEach((child) => {
-        console.log(
-            "Key:", child.key,
-            "Type:", typeof child.val(),
-            "Value:", child.val()
-        );
-    });
-
-            if (!snapshot.exists()) {
-
-                setStatus(false, "No data available");
-
-                return;
-
-            }
-
-
-            const records = [];
-
-
-            // Read all timestamp children
-
-            snapshot.forEach(child => {
-
-                const timestampKey = child.key;
-
-                const raw = child.val();
-
-
-                if (typeof raw !== "string") {
-
-                    return;
-
-                }
-
-
-                const fields = parseCSV(raw);
-
-
-                if (fields.length !== 10) {
-
-                    console.warn(
-                        "Invalid record:",
-                        timestampKey,
-                        raw
-                    );
-
-                    return;
-
-                }
-
-
-                const data = {
-
-                    Version: fields[0],
-
-                    Device_ID: fields[1],
-
-                    Boot_ID: fields[2],
-
-                    Sequence_No: fields[3],
-
-                    Date_Time: fields[4],
-
-                    Log_time: fields[5],
-
-                    Pulse_count: fields[6],
-
-                    Dose_rate: fields[7],
-
-                    Calibration_ID: fields[8],
-
-                    State: fields[9]
-
-                };
-
-
-                records.push({
-
-                    key: timestampKey,
-
-                    timestamp: getTimestamp(timestampKey),
-
-                    data: data
-
-                });
-
-            });
-
-
-            // Sort newest first
-
-            records.sort((a, b) => {
-
-                return b.timestamp - a.timestamp;
-
-            });
-
-
-            if (records.length === 0) {
-
-                setStatus(false, "No valid records");
-
-                return;
-
-            }
-
-
-            // Update latest record
-
-            const latest = records[0];
-
-
-            updateDashboard(latest.data);
-
-
-            // Update history
-
-            updateHistory(records);
-
-
-            // Total records
-
-            setText(
-                "totalRecords",
-                records.length
-            );
-
-
-            setStatus(true, "Connected - Live");
-
-
-            console.log("Total records:", records.length);
-
-            console.log("Latest record:", latest);
-
-        },
-
-
-        (error) => {
-
-            console.error("Firebase Error:", error);
-
-            setStatus(false, "Firebase Error: " + error.message);
-
+        if (!snapshot.exists()) {
+            setStatus(false, "No data available");
+            return;
         }
 
-    );
+        const records = [];
 
-}
+        snapshot.forEach((child) => {
 
+            const timestampKey = child.key;
+            const raw = child.val();
+
+            console.log("---------------");
+            console.log("Key:", timestampKey);
+            console.log("Type:", typeof raw);
+            console.log("Raw value:", raw);
+
+            if (typeof raw !== "string") {
+                console.warn("Not a string!");
+                return;
+            }
+
+            const fields = parseCSV(raw);
+
+            console.log("Fields:", fields);
+            console.log("Field count:", fields.length);
+
+            if (fields.length !== 10) {
+                console.warn("Invalid field count:", fields.length);
+                return;
+            }
+
+            const data = {
+                Version: fields[0],
+                Device_ID: fields[1],
+                Boot_ID: fields[2],
+                Sequence_No: fields[3],
+                Date_Time: fields[4],
+                Log_time: fields[5],
+                Pulse_count: fields[6],
+                Dose_rate: fields[7],
+                Calibration_ID: fields[8],
+                State: fields[9]
+            };
+
+            records.push({
+                key: timestampKey,
+                timestamp: getTimestamp(timestampKey),
+                data: data
+            });
+
+        });
+
+        console.log("Valid records:", records.length);
+
+        if (records.length === 0) {
+            setStatus(false, "No valid records");
+            return;
+        }
+
+        records.sort((a, b) => b.timestamp - a.timestamp);
+
+        const latest = records[0];
+
+        console.log("Latest record:", latest);
+
+        updateDashboard(latest.data);
+        updateHistory(records);
+
+        setText("totalRecords", records.length);
+
+        setStatus(true, "Connected - Live");
+
+    },
+
+    (error) => {
+
+        console.error("Firebase Error:", error);
+
+        setStatus(false, "Firebase Error: " + error.message);
+
+    }
+);
 
 // ======================================
 // 11. CONNECT BUTTON
